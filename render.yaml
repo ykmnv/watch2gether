@@ -1,0 +1,53 @@
+services:
+  - type: web
+    name: watch2gether
+    runtime: docker
+    region: frankfurt
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com,ykmnv.com,www.ykmnv.com"
+      - key: CSRF_TRUSTED_ORIGINS
+        value: "https://*.onrender.com,https://ykmnv.com,https://www.ykmnv.com"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: watch2gether-db
+          property: connectionString
+      - key: REDIS_HOST
+        fromService:
+          type: keyvalue
+          name: watch2gether-redis
+          property: host
+      - key: REDIS_PORT
+        fromService:
+          type: keyvalue
+          name: watch2gether-redis
+          property: port
+      - key: SECURE_SSL_REDIRECT
+        value: "true"
+      - key: TRUST_X_FORWARDED_PROTO
+        value: "true"
+    autoDeployTrigger: commit
+
+  - type: keyvalue
+    name: watch2gether-redis
+    region: frankfurt
+    plan: free
+    ipAllowList: []
+    maxmemoryPolicy: allkeys-lru
+    persistenceMode: off
+
+databases:
+  - name: watch2gether-db
+    region: frankfurt
+    plan: free
+    postgresMajorVersion: "16"
+    databaseName: watch2gether
+    user: watch2gether
+    ipAllowList: []

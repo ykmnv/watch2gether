@@ -1,0 +1,39 @@
+{% extends "rooms/base.html" %}
+{% block title %}Watch2Gether // Watch in sync{% endblock %}
+{% block body %}
+<main class="landing-shell">
+  <nav class="landing-nav">
+    <a class="brand" href="/"><span class="brand-mark">W2</span><span>WATCH<span class="brand-accent">2</span>GETHER</span></a>
+    <span class="nav-status"><i></i> NETWORK ONLINE</span>
+  </nav>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">// YOUR CREW. YOUR SCREEN. YOUR FREQUENCY.</p>
+      <h1>SYNC UP.<br><span>ZONE OUT.</span></h1>
+      <p class="hero-description">A private cinema for you and your people. Drop a link, invite your crew, and hit play together — from anywhere in the grid.</p>
+      <div class="hero-proof"><span>01 / CREATE A ROOM</span><span>02 / SHARE THE CODE</span><span>03 / WATCH TOGETHER</span></div>
+    </div>
+    <div class="portal-card">
+      <div class="card-topline"><span>/// SESSION INITIALIZER</span><span class="live-pill">READY</span></div>
+      <label class="field-label" for="create-nickname">YOUR CALLSIGN</label>
+      <form method="post" action="{% url 'create_room' %}" class="stack-form">
+        {% csrf_token %}
+        <input id="create-nickname" name="nickname" maxlength="24" placeholder="e.g. neon_rider" autocomplete="nickname" required>
+        <button class="button button-primary" type="submit"><span>＋</span> CREATE NEW ROOM <span class="button-arrow">↗</span></button>
+      </form>
+      <div class="divider"><span>OR JOIN AN EXISTING ROOM</span></div>
+      <form method="post" action="{% url 'join_room' %}" class="stack-form">
+        {% csrf_token %}
+        <label class="field-label" for="join-nickname">YOUR CALLSIGN</label>
+        <input id="join-nickname" name="nickname" maxlength="24" placeholder="Choose a nickname" autocomplete="nickname" required>
+        <label class="field-label" for="room-code">ROOM CODE OR INVITE LINK</label>
+        <div class="input-with-icon"><span>#</span><input id="room-code" name="room_code" value="{{ join_code|default:'' }}" placeholder="cyber-9x7k" autocomplete="off" required></div>
+        <button class="button button-secondary" type="submit">JOIN THE SESSION <span class="button-arrow">→</span></button>
+      </form>
+      <p class="privacy-note"><span>◇</span> No account needed. Just you and your crew.</p>
+    </div>
+    <div class="hero-index">W2G <span>EST. 20XX</span></div>
+  </section>
+  <footer class="landing-footer"><span>WATCH2GETHER / SYNCHRONIZED SOCIAL VIEWING</span><span>BUILT FOR THE AFTER HOURS <b>✳</b></span></footer>
+</main>
+{% endblock %}

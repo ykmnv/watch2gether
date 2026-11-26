@@ -1,0 +1,75 @@
+{% extends "rooms/base.html" %}
+{% load static %}
+{% block title %}{{ room.slug }} // Watch2Gether{% endblock %}
+{% block body %}
+<main class="room-app" id="room-app">
+  <header class="topbar">
+    <a class="brand compact-brand" href="{% url 'home' %}"><span class="brand-mark">W2</span><span>WATCH<span class="brand-accent">2</span>GETHER</span></a>
+    <div class="room-meta">
+      <span class="meta-label">SESSION</span><strong id="room-code">{{ room.slug }}</strong>
+      <button class="icon-button copy-button" id="copy-link" type="button" aria-label="Copy invite link" title="Copy invite link">⧉</button>
+    </div>
+    <div class="presence-summary"><span class="pulse-dot"></span><strong id="user-count">1</strong><span>IN THE ROOM</span></div>
+    <form class="video-loader" id="video-form">
+      <span class="loader-icon">▶</span>
+      <input id="video-url" type="url" placeholder="Paste a YouTube link..." aria-label="YouTube URL">
+      <button type="submit">LOAD <span>↗</span></button>
+    </form>
+    <span class="connection-state" id="connection-state"><i></i> CONNECTING</span>
+  </header>
+  <section class="workspace">
+    <div class="stage-column">
+      <div class="stage-heading">
+        <div><p class="eyebrow">// MAIN STAGE</p><h1 id="video-title">NO SIGNAL <span>—</span> LOAD A VIDEO TO BEGIN</h1></div>
+        <button class="button button-sync" id="force-sync" type="button"><span>⟳</span> FORCE SYNC</button>
+      </div>
+      <div class="player-frame">
+        <div class="frame-corner corner-tl"></div><div class="frame-corner corner-br"></div>
+        <div class="player-viewport" id="player-viewport">
+          <div class="player-placeholder" id="player-placeholder">
+            <div class="placeholder-target"><span>▶</span></div>
+            <p class="placeholder-title">AWAITING TRANSMISSION</p>
+            <p>Drop a YouTube link above to start the session</p>
+          </div>
+          <div id="youtube-player"></div>
+        </div>
+        <div class="player-caption"><span><i class="pulse-dot"></i> LIVE SESSION</span><span id="sync-status">[ SYNCED ]</span></div>
+      </div>
+      <div class="stage-foot"><span>YOUR PLAYBACK IS SYNCHRONIZED WITH THE ROOM</span><span>LATENCY <b id="latency-display">—</b></span></div>
+    </div>
+    <aside class="sidebar">
+      <section class="voice-panel panel">
+        <div class="panel-heading"><div><p class="eyebrow">// VOICE COMMS</p><h2>YOUR CREW <span id="crew-count">01</span></h2></div><span class="panel-icon">◉</span></div>
+        <div class="crew-list" id="crew-list"></div>
+        <div class="voice-controls">
+          <button class="voice-button" type="button" id="mic-toggle" aria-pressed="false"><span>♬</span><b>MIC</b><small>OFF</small></button>
+          <button class="voice-button" type="button" id="deafen-toggle" aria-pressed="false"><span>◖</span><b>DEAFEN</b><small>OFF</small></button>
+          <div class="voice-hint" id="voice-hint">VOICE IS OPT-IN<br><span>ALLOW MIC TO JOIN</span></div>
+        </div>
+      </section>
+      <section class="chat-panel panel">
+        <div class="panel-heading chat-heading"><div><p class="eyebrow">// OPEN CHANNEL</p><h2>LIVE CHAT <span class="chat-live">● LIVE</span></h2></div><span class="panel-icon">⌁</span></div>
+        <div class="chat-feed" id="chat-feed" aria-live="polite" aria-label="Room chat"></div>
+        <form class="chat-form" id="chat-form">
+          <span class="chat-prompt">&gt;_</span>
+          <input id="chat-input" maxlength="500" placeholder="Send a message..." autocomplete="off" aria-label="Message">
+          <button type="submit" aria-label="Send message">↗</button>
+        </form>
+        <div class="chat-footer"><span>ENTER TO SEND</span><span><b id="chat-character-count">0</b> / 500</span></div>
+      </section>
+      <div class="sidebar-status"><span>ENCRYPTED ROOM LINK</span><span>● <b>ACTIVE</b></span></div>
+    </aside>
+  </section>
+</main>
+{{ initial_state|json_script:"initial-room-state" }}
+{{ rtc_ice_servers|json_script:"rtc-ice-servers" }}
+<script>
+  window.ROOM_CONFIG = {
+    slug: "{{ room.slug|escapejs }}",
+    nickname: "{{ nickname|escapejs }}",
+    socketPath: "/ws/room/{{ room.slug|escapejs }}/",
+    iceServers: JSON.parse(document.getElementById("rtc-ice-servers").textContent)
+  };
+</script>
+<script type="module" src="{% static 'js/app.js' %}"></script>
+{% endblock %}
