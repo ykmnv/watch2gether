@@ -11,6 +11,8 @@ services:
         value: "false"
       - key: SECRET_KEY
         generateValue: true
+      - key: SECRET_KEY_SUFFIX
+        generateValue: true
       - key: ALLOWED_HOSTS
         value: ".onrender.com,ykmnv.com,www.ykmnv.com"
       - key: CSRF_TRUSTED_ORIGINS

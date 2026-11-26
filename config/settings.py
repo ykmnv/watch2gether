@@ -12,6 +12,7 @@ def env_bool(name, default=False):
 
 
 SECRET_KEY = os.getenv("SECRET_KEY", "local-development-key-change-before-deploying")
+SECRET_KEY += os.getenv("SECRET_KEY_SUFFIX", "")
 DEBUG = env_bool("DEBUG", True)
 if not DEBUG and (
     SECRET_KEY == "local-development-key-change-before-deploying"
