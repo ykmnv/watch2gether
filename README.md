@@ -66,7 +66,7 @@ The Compose stack requires `SECRET_KEY`, `POSTGRES_PASSWORD`, and `DATABASE_URL`
 
 1. The `.com` registry lookup returned no RDAP record for `ykmnv.com` when checked on 2026-11-26. That is a promising sign, not a reservation: confirm availability and the current annual price at a domain registrar and register it yourself.
 2. Push this project to a GitHub repository you control. In Render, choose **New → Blueprint**, connect that repository, and apply `render.yaml`. Review the resources and costs before confirming; Render may require a payment method even when choosing free plans.
-3. Wait for the web service to deploy. Its temporary address will be `https://watch2gether.onrender.com`.
+3. Wait for the web service to deploy. Render assigns a temporary `*.onrender.com` address; this deployment is live at <https://watch2gether-ackt.onrender.com>.
 4. In that Render web service's **Settings → Custom Domains**, add `ykmnv.com`. Render also supports adding/redirecting `www.ykmnv.com`.
 5. At your registrar, use the DNS records Render displays. Render's general DNS guide uses an `A` record to `216.24.57.1` for the root domain and a `CNAME` for `www` to your Render service hostname. Remove conflicting `AAAA` records. Verify the domain in Render and wait for its managed HTTPS certificate.
 6. Visit `https://ykmnv.com`, create a room, and check chat, reconnects, and playback. Microphone access requires HTTPS. For voice chat across restrictive networks, later configure a TURN provider through `RTC_ICE_SERVERS`.
